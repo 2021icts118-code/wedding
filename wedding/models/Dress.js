@@ -12,16 +12,39 @@ const dressSchema = new mongoose.Schema({
     rentPrice: {
         type: Number
     },
+    securityDeposit: {
+        type: Number,
+        default: 0
+    },
     category: {
         type: String,
-        enum: ['Groom', 'Bride', 'Guest', 'Bridesmaid'] // Meka optional
+        enum: ['Groom', 'Bride', 'Bridesmaid', 'Accessories', 'Guest'],
+        default: 'Groom'
+    },
+    sizes: {
+        type: [String],
+        default: ['M', 'L', 'XL']
+    },
+    color: {
+        type: String,
+        default: 'Royal White / Gold'
+    },
+    includedAccessories: {
+        type: [String],
+        default: []
     },
     description: {
-        type: String
+        type: String,
+        default: ''
     },
     imageUrl: {
-        type: String // Danata meka thiyagamu, passe api image upload ekata meka use karanawa
+        type: String,
+        required: true
+    },
+    isAvailable: {
+        type: Boolean,
+        default: true
     }
-}, { timestamps: true }); // Meken dress eka add karapu welawa auto save wenawa
+}, { timestamps: true });
 
 module.exports = mongoose.model('Dress', dressSchema);

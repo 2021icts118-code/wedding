@@ -14,14 +14,43 @@ const OrderSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    customerNic: {
+        type: String,
+        default: ''
+    },
     rentDate: {
+        type: Date
+    },
+    startDate: {
         type: Date,
         required: true
     },
-    // 💡 මෙන්න මේ status කෑල්ල අලුතින් එකතු කරන්න
+    endDate: {
+        type: Date,
+        required: true
+    },
+    fittingDate: {
+        type: Date
+    },
+    measurements: {
+        type: String,
+        default: ''
+    },
+    totalPrice: {
+        type: Number,
+        default: 0
+    },
+    securityDeposit: {
+        type: Number,
+        default: 0
+    },
+    notes: {
+        type: String,
+        default: ''
+    },
     status: {
         type: String,
-        enum: ['Pending', 'Approved', 'Completed'],
+        enum: ['Pending', 'Approved', 'Fitting Scheduled', 'Dispatched', 'Returned', 'Completed', 'Cancelled'],
         default: 'Pending'
     }
 }, { timestamps: true });

@@ -1,0 +1,10 @@
+{
+  "name": "vavuniya-wedding-hub",
+  "version": "1.0.0",
+  "description": "Vavuniya Wedding Hub Full Stack Project",
+  "scripts": {
+    "dev:backend": "node wedding/server.js",
+    "dev:frontend": "npm --prefix wedding-frontend run dev",
+    "start": "node wedding/server.js"
+  }
+}
