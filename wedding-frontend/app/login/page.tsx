@@ -12,12 +12,11 @@ export default function Login() {
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
 
-        // 💡 දැනට සරලව සයිට් එක ඇතුළේම Username & Password චෙක් කිරීම
-        // ඔයාට කැමති නමක් සහ පාස්වර්ඩ් එකක් මෙතනට දෙන්න පුළුවන්
+        
         if (username === 'admin' && password === 'admin123') {
-            // ලොගින් එක සාර්ථක නම් browser එකේ තාවකාලිකව මතක තබා ගන්නවා
+          
             localStorage.setItem('isAdminLoggedIn', 'true');
-            router.push('/'); // කෙලින්ම හෝම් පේජ් එකට යවනවා
+            router.push('/'); 
         } else {
             setError('❌ Invalid username or password!');
         }
@@ -30,7 +29,7 @@ export default function Login() {
                 <h2 className="text-3xl font-serif font-bold text-center text-slate-900 mb-2">
                     Admin <span className="text-amber-600">Login</span>
                 </h2>
-                <p className="text-gray-500 text-sm text-center mb-6">Vavuniya Wedding Hub Control Panel</p>
+                <p className="text-gray-500 text-sm text-center mb-6"> Wedding Hub Control Panel</p>
 
                 {error && (
                     <div className="bg-red-50 text-red-700 p-3 rounded-lg text-sm text-center mb-4 border border-red-100">
