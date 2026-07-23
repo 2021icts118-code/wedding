@@ -3,6 +3,8 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 
 export default function AddDress() {
     const router = useRouter();
@@ -95,20 +97,7 @@ export default function AddDress() {
 
     return (
         <div className="min-h-screen bg-stone-900 text-stone-100 flex flex-col">
-            {/* Header / Navbar */}
-            <nav className="bg-stone-950/80 backdrop-blur-md border-b border-stone-800 sticky top-0 z-50">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <Link href="/" className="text-xl font-serif font-bold tracking-wide text-amber-400 flex items-center gap-2">
-                        ✨ Vavuniya <span className="text-stone-100">Wedding Hub</span>
-                    </Link>
-                    <Link 
-                        href="/"
-                        className="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 border border-amber-500/30 px-3.5 py-1.5 rounded-full transition"
-                    >
-                        ← Back to Catalog
-                    </Link>
-                </div>
-            </nav>
+            <SiteHeader />
 
             <main className="flex-grow max-w-4xl w-full mx-auto px-6 py-10">
                 <div className="mb-8 text-center">
@@ -347,6 +336,7 @@ export default function AddDress() {
                     </button>
                 </form>
             </main>
+            <SiteFooter />
         </div>
     );
 }

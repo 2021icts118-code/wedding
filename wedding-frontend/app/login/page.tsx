@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 
 export default function Login() {
     const [username, setUsername] = useState('');
@@ -23,8 +25,10 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-stone-50 flex flex-col justify-center items-center p-4">
-            <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 max-w-md w-full">
+        <div className="min-h-screen bg-stone-50 flex flex-col p-4">
+            <SiteHeader />
+            <div className="flex-grow flex items-center justify-center">
+                <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 max-w-md w-full">
 
                 <h2 className="text-3xl font-serif font-bold text-center text-slate-900 mb-2">
                     Admin <span className="text-amber-600">Login</span>
@@ -76,7 +80,9 @@ export default function Login() {
                     </Link>
                 </div>
 
+                </div>
             </div>
+            <SiteFooter />
         </div>
     );
 }

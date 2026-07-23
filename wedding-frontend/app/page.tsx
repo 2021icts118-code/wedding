@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
 
 interface Dress {
   _id: string;
@@ -180,56 +182,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950">
       
-      {/* NAVBAR */}
-      <nav className="bg-stone-950/80 backdrop-blur-xl border-b border-stone-800/80 sticky top-0 z-50 transition-all">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl">💍</span>
-            <div>
-              <h1 className="text-xl font-serif font-bold text-stone-100 tracking-wide group-hover:text-amber-400 transition">
-                Vavuniya <span className="text-amber-500">Wedding Hub</span>
-              </h1>
-              <p className="text-[10px] uppercase tracking-widest text-stone-400 font-semibold">
-                Luxury Suit & Bridal Hire Studio
-              </p>
-            </div>
-          </Link>
-
-          <div className="flex gap-4 items-center">
-            {isAdmin ? (
-              <>
-                <Link 
-                  href="/add-dress" 
-                  className="bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold transition"
-                >
-                  + Add Attire
-                </Link>
-                <Link 
-                  href="/view-orders" 
-                  className="bg-stone-900 text-stone-200 hover:text-white border border-stone-800 px-3.5 py-1.5 rounded-full text-xs font-bold transition"
-                >
-                  📋 Rental Dashboard
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="bg-rose-950/50 text-rose-300 border border-rose-500/30 px-3 py-1 rounded-full text-xs font-bold hover:bg-rose-900 transition"
-                >
-                  Logout 🔒
-                </button>
-              </>
-            ) : (
-              <Link 
-                href="/login" 
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold px-4 py-2 rounded-full text-xs transition shadow-lg shadow-amber-500/10"
-              >
-                Admin Login 🔓
-              </Link>
-            )}
-          </div>
-
-        </div>
-      </nav>
+      <SiteHeader isAdmin={isAdmin} />
 
       {/* HERO BANNER */}
       <header className="relative bg-stone-950 py-20 px-6 text-center overflow-hidden border-b border-stone-800/60">
@@ -238,7 +191,7 @@ export default function Home() {
 
         <div className="relative max-w-4xl mx-auto z-10 space-y-6">
           <span className="text-amber-400 text-xs font-bold tracking-[0.25em] uppercase bg-amber-500/10 border border-amber-500/20 px-4 py-1.5 rounded-full inline-block">
-            Vavuniya's Premier Attire Hire Collection
+                       Premier Attire Hire Collection
           </span>
           <h2 className="text-4xl md:text-6xl font-serif font-bold text-stone-100 leading-tight">
             Rent Luxury Wedding Suits & Gowns for Your Big Day
@@ -273,6 +226,19 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* ABOUT / SYSTEM OVERVIEW (English) */}
+      <section className="max-w-4xl mx-auto px-6 py-10 text-center text-stone-300">
+        <h3 className="text-2xl font-serif font-bold text-stone-100 mb-3">System Overview</h3>
+        <p className="max-w-3xl mx-auto text-sm leading-relaxed">
+          This platform provides end-to-end management for Wedding Hub's dress and suit hire business: inventory and availability control, customer booking flow, payments and refundable deposits handling, fitting appointments scheduling, and an admin dashboard to monitor and manage orders. Image management utilities include seed data, duplicate/broken-image detection and repair scripts, and optional support for uploading images to external hosts like Cloudinary.
+        </p>
+        <ul className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <li className="bg-stone-900/70 border border-stone-800 px-4 py-2 rounded">Inventory & Availability</li>
+          <li className="bg-stone-900/70 border border-stone-800 px-4 py-2 rounded">Online Booking + WhatsApp follow-up</li>
+          <li className="bg-stone-900/70 border border-stone-800 px-4 py-2 rounded">Admin Dashboard & Order Pipeline</li>
+        </ul>
+      </section>
 
       {/* CATEGORY PILLS */}
       <section className="max-w-7xl mx-auto px-6 pt-10">
@@ -604,10 +570,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* FOOTER */}
-      <footer className="bg-stone-950 border-t border-stone-800/80 py-8 px-6 text-center text-stone-500 text-xs">
-        <p>© 2026 Vavuniya Wedding Hub — Premium Wedding Dress & Suit Hire Management Platform.</p>
-      </footer>
+      <SiteFooter />
 
     </div>
   );

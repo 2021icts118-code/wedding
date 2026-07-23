@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 
 interface Order {
     _id: string;
@@ -128,29 +130,14 @@ export default function ViewOrders() {
         if (cleanPhone.startsWith('0')) {
             cleanPhone = '94' + cleanPhone.substring(1);
         }
-        const text = encodeURIComponent(`Hello ${customerName}, regarding your wedding dress rental from Vavuniya Wedding Hub:`);
+        const text = encodeURIComponent(`Hello ${customerName}, regarding your wedding dress rental from Wedding Hub:`);
         return `https://wa.me/${cleanPhone}?text=${text}`;
     };
 
     return (
         <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans">
 
-            {/* NAVBAR */}
-            <nav className="bg-stone-950/80 backdrop-blur-xl border-b border-stone-800 sticky top-0 z-50">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <Link href="/" className="text-xl font-serif font-bold text-stone-100 flex items-center gap-2">
-                        💍<span className="text-amber-500">Wedding Hub</span>
-                    </Link>
-                    <div className="flex gap-4 items-center">
-                        <Link href="/add-dress" className="bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold transition">
-                            + Add Attire
-                        </Link>
-                        <Link href="/" className="text-xs font-semibold uppercase tracking-wider text-stone-400 hover:text-white transition">
-                            ← Back to Catalog
-                        </Link>
-                    </div>
-                </div>
-            </nav>
+            <SiteHeader isAdmin={true} />
 
             <main className="max-w-7xl mx-auto px-6 py-10 flex-grow space-y-8">
                 
@@ -368,6 +355,7 @@ export default function ViewOrders() {
                 )}
 
             </main>
+            <SiteFooter />
         </div>
     );
 }
